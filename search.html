@@ -1,0 +1,92 @@
+<!doctype html>
+<html class="no-js" lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+        <meta name="theme-color" content="">
+        <title>Search – Rift Africa</title>
+        <meta name="description" content="Search the Rift Africa catalogue.">
+        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <style>
+            .search-container {
+                max-width: 600px;
+                margin: 40px auto 80px auto;
+                padding: 0 20px;
+            }
+            .search-input {
+                width: 100%;
+                padding: 15px;
+                font-size: 18px;
+                border: 1px solid var(--border-color);
+                background-color: var(--light-background);
+                color: var(--text-color);
+                box-sizing: border-box;
+                margin-bottom: 20px;
+            }
+            .search-results-title {
+                color: var(--heading-color);
+                font-size: 24px;
+                margin-bottom: 20px;
+                border-top: 1px solid var(--border-color);
+                padding-top: 20px;
+            }
+        </style>
+    </head>
+    
+    <body class="background-search">
+        <div class="header">
+            <a href="index.html" class="logo">Rift Africa</a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="bags.html">Bags</a>
+                <a href="wallets.html">Wallets</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="about.html">About</a>
+                <a href="search.html">Search</a>
+                <a href="cart.html">Cart</a>
+            </nav>
+        </div>
+        <div class="page-hero">
+            <h1>Our Leather Goods Collection</h1>
+            <p>Hand-stitched leather goods for every journey.</p>
+        </div>
+
+        <div class="hero">
+            <h1>What are you looking for?</h1>
+            <p>Search our entire collection of hand-crafted leather goods.</p>
+        </div>
+
+        <section class="search-container">
+            <input type="search" class="search-input" placeholder="Enter keywords (e.g., 'duffel bag' or 'bifold wallet')">
+            
+            <h2 class="search-results-title">Showing placeholder results for 'leather'</h2>
+
+            <div class="products-grid" style="grid-template-columns: 1fr;">
+                <div class="product-card" style="display: flex; text-align: left; padding: 20px;">
+                    <div class="product-card-image" style="width: 100px; height: 100px; flex-shrink: 0; margin-right: 20px;"></div>
+                    <div>
+                        <h3>Maasai Messenger Bag</h3>
+                        <p>A classic leather messenger bag with detailed stitching. **$125.00**</p>
+                        <a href="#" style="color: var(--product-sale-price-color);">View Product</a>
+                    </div>
+                </div>
+                <div class="product-card" style="display: flex; text-align: left; padding: 20px;">
+                    <div class="product-card-image" style="width: 100px; height: 100px; flex-shrink: 0; margin-right: 20px;"></div>
+                    <div>
+                        <h3>Ostrich Leather Belt</h3>
+                        <p>A durable, high-quality belt made from authentic ostrich leather. **$75.00**</p>
+                        <a href="#" style="color: var(--product-sale-price-color);">View Product</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-heading">Rift Africa</p>
+            <p>&copy; 2025 Rift Africa Global. Powered by a great frontend design.</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>

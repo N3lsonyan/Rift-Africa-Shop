@@ -1,0 +1,344 @@
+/*
+    FINAL style.css: Dark Theme variables, plus styles for CTA icons and cart buttons.
+*/
+
+/* --- CSS Variables (Dark Theme) --- */
+:root {
+    --heading-font-family : Jost, sans-serif;
+    --heading-font-weight : 400;
+    --heading-font-style : normal;
+    --text-font-family : Jost, sans-serif;
+    --text-font-weight : 400;
+    --text-font-style : normal;
+    --base-text-font-size : 14px;
+    --default-text-font-size: 14px;
+    
+    --background : #1c1c1c; /* Dark charcoal background */
+    --background-rgb : 28, 28, 28; 
+    --light-background : #2a2a2a; /* Slightly lighter background for sections/cards */
+    --light-background-rgb: 42, 42, 42;
+    --heading-color : #ffffff; /* White heading text */
+    --text-color : #f0f0f0; /* Off-white text */
+    --text-color-rgb : 240, 240, 240;
+    --text-color-light : #aaaaaa; /* Lighter grey for subtle text */
+    --text-color-light-rgb: 170, 170, 170;
+    --link-color : #cccccc; /* Light grey links */
+    --link-color-rgb : 204, 204, 204;
+    --border-color : #444444; /* Darker border color */
+    --border-color-rgb : 68, 68, 68;
+    
+    --button-background : #ffffff;
+    --button-background-rgb: 255, 255, 255;
+    --button-text-color : #1c1c1c; 
+    
+    --header-background : #1c1c1c;
+    --header-heading-color : #ffffff;
+    --header-light-text-color : #cccccc;
+    --header-border-color : #444444;
+    --footer-background : #1c1c1c;
+    --footer-text-color : #aaaaaa;
+    --footer-heading-color : #ffffff;
+    --footer-border-color : #444444;
+    
+    --product-sale-price-color : #4cd964; /* A bright, contrasting color for sales */
+    --product-sale-price-color-rgb: 76, 217, 100;
+    
+    --horizontal-spacing-four-products-per-row: 60px;
+    --vertical-spacing-four-products-per-row: 60px;
+    --header-base-height: 80px;
+}
+
+/* Base Styles */
+body {
+    font-family: var(--text-font-family);
+    color: var(--text-color);
+    background: var(--background);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Header Styles */
+.header {
+    height: var(--header-base-height);
+    background: var(--header-background);
+    border-bottom: 1px solid var(--header-border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.logo {
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--header-heading-color);
+    text-decoration: none;
+}
+
+.nav a {
+    color: var(--header-light-text-color);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: var(--heading-color);
+}
+
+/* Hero Section (for general pages like Search/Cart where an image may not be used) */
+.hero {
+    background-color: var(--light-background);
+    text-align: center;
+    padding: 100px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero h1 {
+    font-family: var(--heading-font-family);
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: var(--heading-color);
+}
+
+.hero p {
+    color: var(--text-color-light);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.button {
+    background: var(--button-background);
+    color: var(--button-text-color);
+    padding: 15px 30px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--horizontal-spacing-four-products-per-row);
+    padding: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: var(--light-background);
+    border: 1px solid var(--border-color);
+    padding-bottom: 20px;
+    text-align: center;
+    transition: box-shadow 0.3s;
+    /* CTA Positioning */
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(var(--text-color-rgb), 0.08);
+}
+
+/* New, Consolidated Product Image Styling */
+.product-card-image {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 15px; /* Apply margin to the container */
+    overflow: hidden; /* Important for hiding parts of the image if object-fit: cover is used */
+    transition: opacity 0.3s;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%; /* Image now fills the container height */
+    object-fit: cover; 
+    display: block;
+}
+
+.product-card:hover .product-card-image {
+    opacity: 0.8; /* Apply dimming/hover opacity to the container */
+}
+.product-card h3 {
+    font-family: var(--heading-font-family);
+    font-weight: 400;
+    margin: 5px 0;
+    color: var(--heading-color);
+}
+
+.product-card p {
+    color: var(--text-color-light);
+    font-size: var(--default-text-font-size);
+}
+
+/* --- Product Card CTA Icons --- */
+.product-actions {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+    opacity: 1;
+}
+
+.quick-view-btn,
+.add-to-cart-icon {
+    background: var(--button-background);
+    color: var(--button-text-color);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 2px 5px rgba(var(--background-rgb), 0.2);
+}
+
+.quick-view-btn i,
+.add-to-cart-icon i {
+    font-size: 20px;
+}
+
+.quick-view-btn:hover,
+.add-to-cart-icon:hover {
+    transform: scale(1.1);
+    background: var(--product-sale-price-color);
+    color: var(--button-background);
+}
+
+/* --- Cart Button Style Fix --- */
+.remove-btn {
+    text-transform: uppercase;
+    font-size: 14px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: underline;
+    color: var(--text-color-light);
+    padding: 0;
+    margin-left: auto;
+    transition: color 0.2s;
+}
+
+.remove-btn:hover {
+    color: var(--product-sale-price-color);
+}
+
+/* --- HERO IMAGE BACKGROUND STYLES (General) --- */
+.page-hero {
+    min-height: 400px;
+    padding-top: calc(80px + 50px);
+    padding-bottom: 50px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Apply dark overlay for text readability over background image */
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.4); 
+    z-index: 1;
+}
+
+/* Style the text sitting over the image */
+.page-hero h1, .page-hero p, .page-hero .button {
+    color: white;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+/* --- UNIQUE PAGE BACKGROUNDS (Applied via <body> class) --- */
+
+/* Note: Ensure the image paths below point to valid images in your project structure for actual deployment */
+
+/* 1. Home Page Background (Using the shared uploaded image) */
+.background-home .page-hero {
+    background-image: url('Media/Logo Rift Africa 2.jpg'); 
+}
+
+/* 2. Bags Page Background */
+.background-bags .page-hero {
+    background-image: url('Media/Bags.jpg'); 
+}
+
+/* 3. Wallets Page Background */
+.background-wallets .page-hero {
+    background-image: url('Media/Wallet.jpg'); 
+}
+
+/* 4. Accessories Page Background */
+.background-accessories .page-hero {
+    background-image: url('Media/Belts.jpg');
+}
+
+/* 5. Search Page Background */
+.background-search .page-hero {
+    background-image: url('Media/Background.jpg');
+}
+
+/* 6. About Page Background */
+.background-about .page-hero {
+    background-image: url('Media/the-tools-you-need-to-start-leather-working.jpg'); 
+}
+
+/* 7. Search Page Background */
+.background-cart .page-hero {
+    background-image: url('Media/Background.jpg');
+}
+
+
+/* Ensure content layers correctly */
+.header, .products-grid, footer {
+    position: relative;
+    z-index: 1;
+}
+/* Footer Styles (Cart.html specific styles from previous steps also needed) */
+footer {
+    background: var(--footer-background);
+    color: var(--footer-text-color);
+    border-top: 1px solid var(--footer-border-color);
+    padding: 40px;
+    text-align: center;
+}
+
+.footer-heading {
+    color: var(--footer-heading-color);
+    font-weight: 700;
+    margin-top: 0;
+}
+
+/* Cart Specific Styles (Ensure these are present in your style.css if you are only merging the files) */
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.item-details { flex-grow: 1; }
+.item-details h4 { color: var(--heading-color); margin: 0 0 5px 0; }
+.item-details p { color: var(--text-color-light); margin: 0; }
+.item-price { font-weight: 700; color: var(--heading-color); }
+.summary-line { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px dashed var(--border-color); }
+.summary-total { font-size: 1.2em; font-weight: 700; color: var(--product-sale-price-color); }

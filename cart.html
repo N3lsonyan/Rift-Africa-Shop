@@ -1,0 +1,143 @@
+<!doctype html>
+<html class="no-js" lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+        <meta name="theme-color" content="">
+        <title>Shopping Cart – Rift Africa</title>
+        <meta name="description" content="Review your items before checkout.">
+        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <style>
+            .cart-container {
+                max-width: 1000px;
+                margin: 40px auto 80px auto;
+                padding: 0 20px;
+                display: flex;
+                gap: 40px;
+                align-items: flex-start;
+            }
+            .cart-items {
+                flex-grow: 1;
+                background-color: var(--light-background);
+                border: 1px solid var(--border-color);
+            }
+            .cart-summary {
+                flex-shrink: 0;
+                width: 300px;
+                background-color: var(--light-background);
+                padding: 20px;
+                border: 1px solid var(--border-color);
+            }
+            .cart-item {
+                display: flex;
+                align-items: center;
+                padding: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .cart-item:last-child {
+                border-bottom: none;
+            }
+            .item-image {
+                width: 80px;
+                height: 80px;
+                background-color: #555555;
+                margin-right: 20px;
+                flex-shrink: 0;
+            }
+            .item-details {
+                flex-grow: 1;
+            }
+            .item-details h4 {
+                color: var(--heading-color);
+                margin: 0 0 5px 0;
+            }
+            .item-details p {
+                color: var(--text-color-light);
+                margin: 0;
+            }
+            .item-price {
+                font-weight: 700;
+                color: var(--heading-color);
+            }
+            .summary-line {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+                padding-bottom: 5px;
+                border-bottom: 1px dashed var(--border-color);
+            }
+            .summary-total {
+                font-size: 1.2em;
+                font-weight: 700;
+                color: var(--product-sale-price-color);
+            }
+        </style>
+    </head>
+    
+    <body>
+        <body class="background-cart"></body>
+        <div class="header">
+            <a href="#" class="logo">Rift Africa</a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="bags.html">Bags</a>
+                <a href="wallets.html">Wallets</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="about.html">About</a>
+                <a href="search.html">Search</a>
+                <a href="cart.html">Cart</a>
+            </nav>
+        </div>
+
+        <div class="page-hero">
+            <h1>Your Shopping Cart</h1>
+            <p>Review and confirm your order details before proceeding to secure checkout.</p>
+        </div>
+
+        <section class="cart-container">
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h4>Nairobi Weekender Duffel</h4>
+                        <p>Color: Desert Brown | Qty: 1</p>
+                    </div>
+                    <span class="item-price">$280.00</span>
+                </div>
+                <div class="cart-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h4>Rift Card Holder</h4>
+                        <p>Color: Obsidian Black | Qty: 2</p>
+                    </div>
+                    <span class="item-price">$44.00</span>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h3 style="color: var(--heading-color); margin-top: 0;">Order Summary</h3>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span>$324.00</span>
+                </div>
+                <div class="summary-line">
+                    <span>Shipping:</span>
+                    <span>$20.00</span>
+                </div>
+                <div class="summary-line summary-total">
+                    <span>Total:</span>
+                    <span>$344.00</span>
+                </div>
+                <a href="#" class="button" style="display: block; text-align: center; margin-top: 20px;">Proceed to Checkout</a>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-heading">Rift Africa</p>
+            <p>&copy; 2025 Rift Africa Global. Powered by a great frontend design.</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
